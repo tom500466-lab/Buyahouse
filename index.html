@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>買方購屋條件表單</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .form-checkbox:checked {
+            background-color: #3b82f6;
+            border-color: #3b82f6;
+        }
+    </style>
+</head>
+<body class="py-8 px-4 md:px-0">
+
+    <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden border-t-4 border-blue-600">
+        
+        <!-- 表頭 -->
+        <div class="bg-blue-50 p-6 text-center border-b border-blue-100">
+            <h1 class="text-2xl font-bold text-gray-800"><i class="fa-solid fa-house-user mr-2 text-blue-600"></i>買方購屋條件輸入表</h1>
+            <p class="text-gray-500 text-sm mt-2">請填寫您的購屋需求，系統將自動整理成文字格式</p>
+        </div>
+
+        <form id="houseForm" class="p-6 md:p-8 space-y-6">
+
+            <!-- 1. 地區與屋型 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- 地區範圍 -->
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <label class="block text-gray-700 font-bold mb-3 border-l-4 border-blue-500 pl-2">地區範圍</label>
+                    <div class="flex flex-wrap gap-4">
+                        <label class="inline-flex items-center cursor-pointer hover:bg-white p-1 rounded transition">
+                            <input type="checkbox" name="region" value="A7" class="form-checkbox h-5 w-5 text-blue-600 rounded focus:ring-blue-500">
+                            <span class="ml-2 text-gray-700">A7 重劃區</span>
+                        </label>
+                        <label class="inline-flex items-center cursor-pointer hover:bg-white p-1 rounded transition">
+                            <input type="checkbox" name="region" value="A8" class="form-checkbox h-5 w-5 text-blue-600 rounded focus:ring-blue-500">
+                            <span class="ml-2 text-gray-700">A8 長庚醫院</span>
+                        </label>
+                        <label class="inline-flex items-center cursor-pointer hover:bg-white p-1 rounded transition">
+                            <input type="checkbox" name="region" value="A9" class="form-checkbox h-5 w-5 text-blue-600 rounded focus:ring-blue-500">
+                            <span class="ml-2 text-gray-700">A9 林口站</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 成屋/預售屋 -->
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <label class="block text-gray-700 font-bold mb-3 border-l-4 border-blue-500 pl-2">屋況類別</label>
+                    <div class="flex gap-4">
+                        <label class="inline-flex items-center cursor-pointer">
+                            <input type="checkbox" name="houseType" value="成屋" class="form-checkbox h-5 w-5 text-blue-600">
+                            <span class="ml-2 text-gray-700">成屋</span>
+                        </label>
+                        <label class="inline-flex items-center cursor-pointer">
+                            <input type="checkbox" name="houseType" value="預售屋" class="form-checkbox h-5 w-5 text-blue-600">
+                            <span class="ml-2 text-gray-700">預售屋</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. 預算與自備款 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-gray-700 font-bold mb-2">預算範圍 (萬)</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <span class="text-gray-500">$</span>
+                        </div>
+                        <input type="text" id="budget" placeholder="例如：1500-2000" class="w-full pl-8 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-gray-700 font-bold mb-2">自備款 (萬)</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <span class="text-gray-500"><i class="fa-solid fa-coins"></i></span>
+                        </div>
+                        <input type="text" id="downPayment" placeholder="例如：300" class="w-full pl-8 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. 格局與衛浴 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-gray-700 font-bold mb-2">格局需求</label>
+                    <select id="layout" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+                        <option value="">請選擇</option>
+                        <option value="1房(套房)">1房(套房)</option>
+                        <option value="2房">2房</option>
+                        <option value="2+1房">2+1房</option>
+                        <option value="3房">3房</option>
+                        <option value="4房">4房</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-gray-700 font-bold mb-2">衛浴數量</label>
+                    <select id="bathroom" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+                        <option value="">請選擇</option>
+                        <option value="1衛">1 衛</option>
+                        <option value="1.5衛">1.5 衛</option>
+                        <option value="2衛">2 衛</option>
+                        <option value="2衛以上">2 衛以上</option>
+                        <option value="皆可">皆可</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 4. 車位需求 -->
+            <div class="bg-gray-50 p-4 rounded-lg">
+                <label class="block text-gray-700 font-bold mb-3 border-l-4 border-blue-500 pl-2">車位需求 (可複選)</label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label class="inline-flex items-center cursor-pointer">
+                        <input type="checkbox" name="parking" value="平面車位" class="form-checkbox h-5 w-5 text-blue-600">
+                        <span class="ml-2">平面車位</span>
+                    </label>
+                    <label class="inline-flex items-center cursor-pointer">
+                        <input type="checkbox" name="parking" value="升降機械" class="form-checkbox h-5 w-5 text-blue-600">
+                        <span class="ml-2">升降機械</span>
+                    </label>
+                    <label class="inline-flex items-center cursor-pointer">
+                        <input type="checkbox" name="parking" value="平移機械" class="form-checkbox h-5 w-5 text-blue-600">
+                        <span class="ml-2">平移機械</span>
+                    </label>
+                    <label class="inline-flex items-center cursor-pointer">
+                        <input type="checkbox" name="parking" value="無須車位" class="form-checkbox h-5 w-5 text-gray-500">
+                        <span class="ml-2 text-gray-600">無須車位</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 5. 其他條件 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div>
+                    <label class="block text-gray-700 font-bold mb-2">樓層範圍</label>
+                    <select id="floor" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+                        <option value="">請選擇</option>
+                        <option value="皆可">皆可</option>
+                        <option value="不要2樓">不要2樓</option>
+                        <option value="2-6樓">2-6樓</option>
+                        <option value="7-15樓">7-15樓</option>
+                        <option value="15樓以上">15樓以上</option>
+                        <option value="不要頂樓">不要頂樓</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-gray-700 font-bold mb-2">坐向考量</label>
+                    <select id="orientation" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+                        <option value="">請選擇</option>
+                        <option value="皆可">皆可</option>
+                        <option value="坐南朝北">坐南朝北</option>
+                        <option value="坐北朝南">坐北朝南</option>
+                        <option value="坐東朝西">坐東朝西</option>
+                        <option value="坐西朝東">坐西朝東</option>
+                        <option value="坐西南朝東南">坐西南朝東南</option>
+                        <option value="坐東南朝西北">坐東南朝西北</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-gray-700 font-bold mb-2">戶數考量</label>
+                    <select id="units" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+                        <option value="">請選擇</option>
+                        <option value="皆可">皆可</option>
+                        <option value="300戶以下">300戶以下</option>
+                        <option value="300戶以上">300戶以上</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 操作按鈕 -->
+            <div class="pt-6 border-t border-gray-200 flex flex-col md:flex-row gap-4">
+                <button type="button" onclick="generateAndCopy()" class="flex-1 bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-lg transition duration-200 shadow-md flex justify-center items-center">
+                    <i class="fa-brands fa-line mr-2 text-xl"></i> 生成並複製文字到Line對話上
+                </button>
+                <button type="button" onclick="resetForm()" class="md:w-32 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-3 px-6 rounded-lg transition duration-200">
+                    清空
+                </button>
+            </div>
+
+        </form>
+
+        <!-- 結果預覽區 (隱藏，生成後顯示) -->
+        <div id="resultArea" class="hidden bg-gray-800 text-white p-6">
+            <h3 class="text-lg font-bold mb-2 text-green-400"><i class="fa-solid fa-check-circle mr-2"></i>已複製到剪貼簿！</h3>
+            <p class="text-sm text-gray-400 mb-2">您可以直接在 Line 對話框中貼上：</p>
+            <pre id="outputContent" class="bg-gray-900 p-4 rounded text-sm whitespace-pre-wrap font-mono border border-gray-700"></pre>
+        </div>
+
+    </div>
+
+    <script>
+        function getCheckedValues(name) {
+            const checkboxes = document.querySelectorAll(`input[name="${name}"]:checked`);
+            let values = [];
+            checkboxes.forEach((checkbox) => {
+                values.push(checkbox.value);
+            });
+            return values.length > 0 ? values.join("、") : "無特殊要求";
+        }
+
+        function getValue(id) {
+            const val = document.getElementById(id).value.trim();
+            return val === "" ? "無" : val;
+        }
+
+        function generateAndCopy() {
+            // 收集資料
+            const regions = getCheckedValues('region');
+            const houseTypes = getCheckedValues('houseType');
+            const budget = getValue('budget');
+            const downPayment = getValue('downPayment');
+            const layout = getValue('layout');
+            const bathroom = getValue('bathroom');
+            const parking = getCheckedValues('parking');
+            const floor = getValue('floor');
+            const orientation = getValue('orientation');
+            const units = getValue('units');
+
+            const date = new Date().toLocaleDateString('zh-TW');
+
+            // 格式化輸出文字
+            const text = `【買方購屋需求表】
+📅 日期：${date}
+
+📍 地區範圍：${regions}
+🏠 成屋/預售：${houseTypes}
+💰 預算範圍：${budget} 萬
+💵 自備款項：${downPayment} 萬
+
+📐 格局需求：${layout}
+🚿 衛浴數量：${bathroom}
+🚗 車位需求：${parking}
+
+🏢 樓層範圍：${floor}
+🧭 坐向考量：${orientation}
+👥 戶數考量：${units}
+
+-----------------------
+此需求表由系統自動生成`;
+
+            // 顯示結果
+            const resultArea = document.getElementById('resultArea');
+            const outputContent = document.getElementById('outputContent');
+            
+            outputContent.textContent = text;
+            resultArea.classList.remove('hidden');
+
+            // 複製到剪貼簿
+            const tempInput = document.createElement("textarea");
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            
+            try {
+                document.execCommand("copy");
+                // 滾動到結果區
+                resultArea.scrollIntoView({ behavior: 'smooth' });
+            } catch (err) {
+                alert("複製失敗，請手動複製下方文字。");
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function resetForm() {
+            if(confirm('確定要清空所有內容嗎？')) {
+                document.getElementById('houseForm').reset();
+                document.getElementById('resultArea').classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
