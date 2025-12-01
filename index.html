@@ -30,6 +30,28 @@
 
         <form id="houseForm" class="p-6 md:p-8 space-y-6">
 
+            <!-- 0. 基本資料 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-gray-700 font-bold mb-2">姓名</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fa-solid fa-user text-gray-400"></i>
+                        </div>
+                        <input type="text" id="name" placeholder="請輸入姓名" class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-gray-700 font-bold mb-2">手機號碼</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fa-solid fa-mobile-screen text-gray-400"></i>
+                        </div>
+                        <input type="tel" id="phone" placeholder="請輸入手機號碼" class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+                </div>
+            </div>
+
             <!-- 1. 地區與屋型 -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <!-- 地區範圍 -->
@@ -214,6 +236,8 @@
 
         function generateAndCopy() {
             // 收集資料
+            const name = getValue('name');
+            const phone = getValue('phone');
             const regions = getCheckedValues('region');
             const houseTypes = getCheckedValues('houseType');
             const budget = getValue('budget');
@@ -230,6 +254,9 @@
             // 格式化輸出文字
             const text = `【買方購屋需求表】
 📅 日期：${date}
+
+👤 姓名：${name}
+📱 手機：${phone}
 
 📍 地區範圍：${regions}
 🏠 成屋/預售：${houseTypes}
